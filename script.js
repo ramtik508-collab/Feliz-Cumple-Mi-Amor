@@ -298,7 +298,7 @@ function cargarCancion(idx) {
   const c   = canciones[idx];
   audio.src = c.url;
   repCancion.textContent      = c.nombre;
-  repArtista.textContent      = '— Te Dedico Canción Mi Amor —';
+  repArtista.textContent      = '— Te Dedico Cada Canción Mi Amor —';
   tiempoActual.textContent    = '0:00';
   tiempoTotal.textContent     = '0:00';
   progreso.value              = 0;
