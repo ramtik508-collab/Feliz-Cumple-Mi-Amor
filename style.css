@@ -1,0 +1,563 @@
+/* ============================================================
+   Feliz Cumple mi Amor — style.css
+   Premium · Romántico · Futurista · Glassmorphism
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600&display=swap');
+
+/* ── Reset ── */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ── Variables ── */
+:root {
+  --rosa:        #ff4d8d;
+  --rosa-claro:  #ff85b3;
+  --rosa-suave:  rgba(255,77,141,0.18);
+  --magenta:     #cc00aa;
+  --lila:        #9b5de5;
+  --azul:        #1a0a6e;
+  --dorado:      #ffd700;
+  --dorado-glow: rgba(255,215,0,0.55);
+  --fondo:       #020008;
+  --glass-bg:    rgba(10,0,25,0.72);
+  --glass-brd:   rgba(255,77,141,0.28);
+  --card-w:      200px;
+  --card-h:      280px;
+  --font-disp:   'Dancing Script', cursive;
+  --font-body:   'Quicksand', sans-serif;
+}
+
+/* ── Base ── */
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--fondo);
+  font-family: var(--font-body);
+  color: #fff;
+  user-select: none;
+  touch-action: none;
+}
+
+/* ══════════════════════════════════════════
+   CANVAS GALAXIA (Three.js — fondo total)
+   ══════════════════════════════════════════ */
+#galaxiaCanvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  pointer-events: none;
+}
+
+/* ══════════════════════════════════════════
+   CORAZÓN CENTRAL
+   ══════════════════════════════════════════ */
+.corazon-central {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: clamp(72px, 16vw, 130px);
+  opacity: 0.09;
+  z-index: 1;
+  animation: latido 2.6s ease-in-out infinite;
+  pointer-events: none;
+  filter: drop-shadow(0 0 30px var(--rosa)) drop-shadow(0 0 70px var(--magenta));
+}
+
+@keyframes latido {
+  0%, 100% { transform: translate(-50%, -50%) scale(1);    opacity: 0.09; }
+  50%       { transform: translate(-50%, -50%) scale(1.13); opacity: 0.14; }
+}
+
+/* ══════════════════════════════════════════
+   CABECERA (título + subtítulo)
+   ══════════════════════════════════════════ */
+.cabecera {
+  position: fixed;
+  top: 16px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  z-index: 10;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.titulo-text {
+  font-family: var(--font-disp);
+  font-size: clamp(22px, 5.5vw, 42px);
+  color: var(--rosa-claro);
+  text-shadow:
+    0 0 10px var(--rosa),
+    0 0 28px var(--magenta),
+    0 0 55px rgba(204,0,170,0.5);
+  letter-spacing: 2px;
+  line-height: 1.2;
+}
+
+.subtitulo-text {
+  font-family: var(--font-disp);
+  font-size: clamp(12px, 2.5vw, 18px);
+  color: rgba(255,215,0,0.85);
+  text-shadow:
+    0 0 10px var(--dorado-glow),
+    0 0 25px rgba(255,215,0,0.3);
+  letter-spacing: 1.5px;
+}
+
+/* ══════════════════════════════════════════
+   ESCENA & CARRUSEL 3D
+   ══════════════════════════════════════════ */
+.scene {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: var(--card-w);
+  height: var(--card-h);
+  perspective: 1200px;
+  z-index: 5;
+  cursor: grab;
+}
+
+.scene:active { cursor: grabbing; }
+
+.carousel {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateY(0deg);
+  will-change: transform;
+}
+
+/* ── Tarjetas ── */
+.card {
+  position: absolute;
+  width: var(--card-w);
+  height: var(--card-h);
+  left: 0;
+  top: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1.5px solid var(--glass-brd);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow:
+    0 0 18px rgba(255,77,141,0.35),
+    0 0 50px rgba(204,0,170,0.12),
+    inset 0 0 20px rgba(255,77,141,0.06);
+  transition: box-shadow 0.3s ease;
+}
+
+.card:hover {
+  box-shadow:
+    0 0 28px var(--rosa),
+    0 0 70px var(--magenta),
+    inset 0 0 30px rgba(255,77,141,0.12);
+}
+
+.card img {
+  width: 100%;
+  height: 72%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+  /* Imagen nítida sin degradado extra */
+}
+
+.card-placeholder {
+  width: 100%;
+  height: 72%;
+  background: linear-gradient(135deg, #1a0030 0%, #4a0040 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 52px;
+}
+
+.card-pie {
+  background: linear-gradient(
+    160deg,
+    rgba(8,0,18,0.96) 0%,
+    rgba(60,0,50,0.92) 100%
+  );
+  padding: 8px 12px 10px;
+  height: 28%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  backdrop-filter: blur(4px);
+}
+
+.card-frase {
+  font-family: var(--font-disp);
+  font-size: 13px;
+  color: var(--rosa-claro);
+  text-shadow: 0 0 8px var(--rosa);
+  line-height: 1.3;
+  text-align: center;
+}
+
+.card-numero {
+  font-size: 10px;
+  color: rgba(255,255,255,0.38);
+  text-align: right;
+  font-family: var(--font-body);
+}
+
+/* ══════════════════════════════════════════
+   INSTRUCCIÓN
+   ══════════════════════════════════════════ */
+.instruccion {
+  position: fixed;
+  bottom: 148px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 10px;
+  color: rgba(255,255,255,0.3);
+  z-index: 10;
+  pointer-events: none;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  animation: fadeInstr 3s ease-in-out infinite alternate;
+}
+
+@keyframes fadeInstr {
+  from { opacity: 0.25; }
+  to   { opacity: 0.55; }
+}
+
+/* ══════════════════════════════════════════
+   TEXTO ROMÁNTICO ROTATIVO
+   ══════════════════════════════════════════ */
+.texto-amor {
+  position: fixed;
+  bottom: 162px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  font-family: var(--font-disp);
+  font-size: clamp(16px, 4vw, 26px);
+  color: var(--dorado);
+  text-shadow:
+    0 0 14px var(--dorado-glow),
+    0 0 35px var(--rosa),
+    0 0 60px rgba(204,0,170,0.4);
+  text-align: center;
+  width: 90%;
+  max-width: 480px;
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 0.65s ease;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ══════════════════════════════════════════
+   REPRODUCTOR — glassmorphism premium
+   ══════════════════════════════════════════ */
+.reproductor {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  background: linear-gradient(
+    180deg,
+    rgba(10,0,25,0.0)  0%,
+    rgba(10,0,25,0.88) 14%,
+    rgba(10,0,25,0.98) 30%
+  );
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-top: 1px solid var(--glass-brd);
+}
+
+/* Header siempre visible */
+.rep-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 20px 6px;
+  cursor: pointer;
+}
+
+.rep-nota { font-size: 20px; }
+
+.rep-titulo {
+  font-size: 13px;
+  color: var(--rosa-claro);
+  font-weight: 600;
+  flex: 1;
+  letter-spacing: 0.5px;
+  font-family: var(--font-body);
+}
+
+.rep-toggle {
+  background: none;
+  border: none;
+  color: var(--rosa-claro);
+  font-size: 22px;
+  cursor: pointer;
+  line-height: 1;
+  transition: transform 0.35s ease;
+  padding: 0;
+}
+
+.rep-toggle.abierto { transform: rotate(180deg); }
+
+/* Body expandible */
+.rep-body {
+  padding: 0 20px 16px;
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rep-body.visible { display: flex; }
+
+/* Portada giratoria */
+.rep-portada {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--magenta) 0%, var(--lila) 50%, var(--azul) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  margin: 0 auto;
+  animation: girarPortada 8s linear infinite paused;
+  box-shadow:
+    0 0 20px var(--rosa),
+    0 0 40px rgba(204,0,170,0.5);
+  flex-shrink: 0;
+}
+
+.rep-portada.girando { animation-play-state: running; }
+
+@keyframes girarPortada {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* Info canción */
+.rep-info { text-align: center; }
+
+.rep-cancion {
+  font-size: 13px;
+  color: #fff;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 300px;
+  margin: 0 auto;
+  font-family: var(--font-body);
+}
+
+.rep-artista {
+  font-size: 11px;
+  color: rgba(255,255,255,0.45);
+  margin-top: 3px;
+  font-family: var(--font-body);
+}
+
+/* Controles */
+.rep-controles {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  align-items: center;
+}
+
+.rep-btn {
+  background: none;
+  border: none;
+  color: rgba(255,255,255,0.7);
+  font-size: 22px;
+  cursor: pointer;
+  transition: color 0.2s, transform 0.15s;
+  line-height: 1;
+  padding: 4px;
+}
+
+.rep-btn:hover,
+.rep-btn:focus-visible {
+  color: var(--rosa);
+  transform: scale(1.18);
+  outline: none;
+}
+
+.rep-btn.rep-play {
+  font-size: 34px;
+  color: var(--rosa);
+  filter: drop-shadow(0 0 8px var(--rosa));
+}
+
+/* Progreso */
+.rep-progreso-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rep-tiempo {
+  font-size: 10px;
+  color: rgba(255,255,255,0.45);
+  min-width: 32px;
+  text-align: center;
+  font-family: var(--font-body);
+}
+
+/* Sliders */
+.rep-progreso,
+.rep-volumen {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: 1;
+  height: 4px;
+  border-radius: 4px;
+  background: rgba(255,255,255,0.14);
+  outline: none;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.rep-progreso::-webkit-slider-thumb,
+.rep-volumen::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--rosa);
+  box-shadow: 0 0 8px var(--rosa);
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+
+.rep-progreso::-webkit-slider-thumb:active,
+.rep-volumen::-webkit-slider-thumb:active {
+  transform: scale(1.3);
+}
+
+.rep-progreso::-moz-range-thumb,
+.rep-volumen::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--rosa);
+  box-shadow: 0 0 8px var(--rosa);
+  border: none;
+  cursor: pointer;
+}
+
+/* Volumen */
+.rep-volumen-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+/* Lista de reproducción */
+.rep-lista {
+  border-top: 1px solid rgba(255,77,141,0.18);
+  padding-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  max-height: 120px;
+  overflow-y: auto;
+}
+
+.rep-lista::-webkit-scrollbar { width: 4px; }
+.rep-lista::-webkit-scrollbar-track { background: transparent; }
+.rep-lista::-webkit-scrollbar-thumb { background: var(--rosa); border-radius: 4px; }
+
+.rep-lista-titulo {
+  font-size: 10px;
+  color: var(--rosa-claro);
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+  font-family: var(--font-body);
+}
+
+.rep-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s;
+  font-size: 12px;
+  color: rgba(255,255,255,0.7);
+  font-family: var(--font-body);
+}
+
+.rep-item:hover { background: rgba(255,77,141,0.14); }
+
+.rep-item.activo {
+  background: rgba(255,77,141,0.22);
+  color: var(--rosa-claro);
+  font-weight: 600;
+}
+
+/* ══════════════════════════════════════════
+   RESPONSIVE — móvil
+   ══════════════════════════════════════════ */
+@media (max-width: 480px) {
+  :root {
+    --card-w: 165px;
+    --card-h: 235px;
+  }
+
+  .titulo-text   { font-size: 20px; }
+  .subtitulo-text { font-size: 11px; }
+  .texto-amor    { font-size: 15px; bottom: 152px; }
+  .instruccion   { bottom: 140px; font-size: 9px; }
+
+  .rep-header    { padding: 8px 14px 4px; }
+  .rep-body      { padding: 0 14px 12px; }
+  .rep-portada   { width: 46px; height: 46px; font-size: 20px; }
+  .rep-btn.rep-play { font-size: 28px; }
+
+  .card-frase    { font-size: 11px; }
+}
+
+@media (max-width: 360px) {
+  :root {
+    --card-w: 148px;
+    --card-h: 210px;
+  }
+  .titulo-text { font-size: 18px; }
+}
+
+/* ══════════════════════════════════════════
+   ACCESIBILIDAD: prefers-reduced-motion
+   ══════════════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+  .corazon-central,
+  .rep-portada,
+  .instruccion {
+    animation: none !important;
+  }
+  .texto-amor { transition: none !important; }
+}
